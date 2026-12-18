@@ -1,4 +1,5 @@
 import { githubFake } from "./data/github-fake";
+import { savedYears } from "./data/saved-years-local";
 import { isValidLogin } from "./domain/login";
 import type { GitHubSource } from "./domain/ports";
 import { total, activeDays } from "./domain/stats";
@@ -7,6 +8,7 @@ import {
   renderForm,
   renderLoading,
   renderNotFound,
+  renderSavedYears,
   renderYear,
 } from "./ui/render";
 import { navigate, startRouter, type Params } from "./ui/router";
@@ -20,7 +22,7 @@ import { navigate, startRouter, type Params } from "./ui/router";
 //   const live = new URLSearchParams(location.search).has("live");
 //   const github: GitHubSource = live ? githubLive : githubFake;
 //
-// Samma sak gäller skribenten och de sparade åren.
+// Samma sak gäller skribenten.
 const github: GitHubSource = githubFake;
 
 function findApp(): HTMLElement {
@@ -49,17 +51,30 @@ async function showYear(params: Params): Promise<void> {
   const login = params.login;
   if (!isValidLogin(login)) return showNotFound();
 
-  renderLoading(app, "Hämtar året …");
+  renderLoading(app, "Loading your year overview…");
   try {
     const year = await github.getYear(login);
     // Totalen räknas ut från funktionen total som är
     // importerad från stats.ts
-    renderYear(app, year.login, total(year.days), activeDays(year.days));
+    const recap = {
+      login: year.login,
+      total: total(year.days),
+      activeDays: activeDays(year.days),
+    };
+    renderYear(app, recap, () => savedYears.save(recap));
   } catch (error) {
     renderError(
       app,
-      error instanceof Error ? error.message : "Något gick fel.",
+      error instanceof Error ? error.message : "Could not load the year overview.",
     );
+  }
+}
+
+function showSavedYears(): void {
+  try {
+    renderSavedYears(app, savedYears.list());
+  } catch {
+    renderError(app, "Saved years are unavailable in this browser.");
   }
 }
 
@@ -70,10 +85,10 @@ function showNotFound(): void {
 }
 
 // Vägarna. Routern kör vyn för den väg som matchar adressen.
-// Två vägar finns. Den tredje, sidan med de sparade åren, lägger ni till.
 startRouter(
   [
     { path: "/", view: showForm },
+    { path: "/sparade", view: showSavedYears },
     { path: "/u/:login", view: showYear },
   ],
   showNotFound,

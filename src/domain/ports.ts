@@ -13,4 +13,13 @@ export type Writer = {
   write(facts: string[]): Promise<string>;
 };
 
-// Porten för de sparade åren skriver ni själva.
+export type SavedYear = {
+  login: string;
+  total: number;
+  activeDays: number;
+};
+
+export type SavedYears = {
+  list(): SavedYear[];
+  save(year: SavedYear): void;
+};

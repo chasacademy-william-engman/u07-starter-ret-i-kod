@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026 in code — GitHub Wrapped</title>
+    <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../bjorn-css/bjorn.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+    <header class="shell">
+      <div class="site-header">
+        <a class="brand" href="../index.html"
+          ><img src="/icons/logo.svg" alt="" width="40" height="40" /><span
+            >GitHub <span class="accent">Wrapped</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a class="nav-link" href="saved.html"
+            ><svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5.5 3.5h9v13L10 13.4l-4.5 3.1z" /></svg
+            >Saved years</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="app" tabindex="-1">
+      <article class="recap">
+        <header class="recap-header">
+          <h1 class="page-title" aria-describedby="recap-context recap-source">
+            <span class="accent">2026</span> in code
+          </h1>
+          <div class="recap-meta">
+            <p id="recap-context">
+              <bdi>@kodmira</bdi
+              ><span
+                ><time datetime="2026-01-01">Jan 1</time> –
+                <time datetime="2026-12-31">Dec 31</time></span
+              >
+            </p>
+            <p class="note" id="recap-source">This recap uses sample data.</p>
+          </div>
+        </header>
+        <section class="total" aria-labelledby="total-title">
+          <div>
+            <h2 id="total-title">Total contributions</h2>
+            <p class="total-value">1,284</p>
+          </div>
+          <img src="/icons/bear-portrait.svg" alt="" width="240" height="220" />
+        </section>
+        <section class="highlights" aria-labelledby="highlights-title">
+          <h2 id="highlights-title">Highlights</h2>
+          <dl>
+            <div>
+              <dt>Active days</dt>
+              <dd>173 days</dd>
+            </div>
+            <div>
+              <dt>Longest streak</dt>
+              <dd>5 days</dd>
+            </div>
+            <div>
+              <dt>Most active day</dt>
+              <dd>
+                <time datetime="2026-12-09">December 9</time
+                ><span>38 contributions that day</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Most-used language</dt>
+              <dd>TypeScript</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Your year in words</h2>
+          <div role="status" id="summary-content">
+            <p>
+              You contributed on 173 days this year, with a five-day run at your
+              most consistent. December 9 was your busiest day: 38
+              contributions. TypeScript was the language you used most.
+            </p>
+          </div>
+        </section>
+        <div class="recap-actions">
+          <button class="button button--primary" type="button" id="save-year">
+            Save
+          </button>
+          <a class="text-action" href="/index.html"
+            ><svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 9a7 7 0 1 1 2 6m-2-11v5h5" /></svg
+            >Start over</a
+          >
+        </div>
+        <p role="status" class="note" id="save-status"></p>
+      </article>
+      <template id="summary-loading"><p>Writing your summary…</p></template>
+      <template id="summary-error"><p>Summary unavailable.</p></template>
+      <template id="save-complete"
+        ><button
+          class="button button--secondary"
+          type="button"
+          aria-disabled="true"
+        >
+          Saved
+        </button></template
+      >
+    </main>
+    <footer class="shell">
+      <p class="site-footer">GitHub Wrapped / 2026 Edition</p>
+    </footer>
+  </body>
+</html>

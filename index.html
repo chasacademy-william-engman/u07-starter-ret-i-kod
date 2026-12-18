@@ -1,14 +1,87 @@
-<!doctype html>
-<html lang="sv">
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Året i kod</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Wrapped — 2026</title>
+    <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="bjorn-css/bjorn.css" />
   </head>
   <body>
-    <nav><a href="#/">Året i kod</a></nav>
-    <main id="app" aria-live="polite"></main>
-    <script type="module" src="/src/main.ts"></script>
+    <a class="skip-link" href="#app">Skip to content</a>
+    <header class="shell">
+      <div class="site-header">
+        <a class="brand" href="index.html" aria-current="page"
+          ><img src="icons/logo.svg" alt="" width="40" height="40" /><span
+            >GitHub <span class="accent">Wrapped</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a class="nav-link" href="html/saved.html"
+            ><svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5.5 3.5h9v13L10 13.4l-4.5 3.1z" /></svg
+            >Saved years</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="app" tabindex="-1">
+      <section class="home" aria-labelledby="home-title">
+        <div>
+          <h1 class="hero-title" id="home-title">
+            Your year <span>in code<span class="accent">.</span></span>
+          </h1>
+          <p class="intro">
+            See your 2026 GitHub contributions, streaks, and most active day.
+          </p>
+          <!-- Native navigation is only for browsing the static pages. Wire submit in main.ts. -->
+          <form class="username-form" action="loading.html">
+            <label for="github-user">GitHub username</label>
+            <div class="form-actions">
+              <div class="input-group">
+                <span aria-hidden="true">@</span>
+                <input
+                  id="github-user"
+                  type="text"
+                  required
+                  autocapitalize="none"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="data-note"
+                />
+              </div>
+              <a href="/html/loading.html" class="button button--primary">
+                View recap
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 10h13m-5-5 5 5-5 5" />
+                </svg>
+              </a>
+            </div>
+            <p class="note" id="data-note">
+              Shows sample stats for any username.
+            </p>
+          </form>
+        </div>
+        <figure class="poster">
+          <img
+            src="icons/bear-at-work.svg"
+            alt="Space Bear coding on a laptop"
+            width="520"
+            height="394"
+          />
+          <figcaption>
+            <span>Space Bear</span><span class="accent">2026</span>
+          </figcaption>
+        </figure>
+      </section>
+      <template id="form-error">
+        <p class="notice" id="username-error" role="alert">
+          Enter a GitHub username.
+        </p>
+      </template>
+    </main>
+    <footer class="shell">
+      <p class="site-footer">GitHub Wrapped / 2026 Edition</p>
+    </footer>
   </body>
 </html>

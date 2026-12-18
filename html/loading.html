@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preparing your recap — GitHub Wrapped</title>
+    <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../bjorn-css/bjorn.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+    <header class="shell">
+      <div class="site-header">
+        <a class="brand" href="../index.html"
+          ><img src="/icons/logo.svg" alt="" width="40" height="40" /><span
+            >GitHub <span class="accent">Wrapped</span></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a class="nav-link" href="saved.html"
+            ><svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5.5 3.5h9v13L10 13.4l-4.5 3.1z" /></svg
+            >Saved years</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="app" tabindex="-1">
+      <section class="launch" aria-labelledby="launch-title">
+        <div>
+          <h1 class="page-title" id="launch-title">
+            We have <span class="accent">liftoff.</span>
+          </h1>
+          <p class="intro" role="status">
+            Putting your contributions and highlights together.
+          </p>
+          <ol class="steps" aria-label="Launch sequence">
+            <li><span aria-hidden="true">01</span>Ready</li>
+            <li aria-current="step">
+              <span aria-hidden="true">02</span>In orbit
+            </li>
+            <li><span aria-hidden="true">03</span>Arrived</li>
+          </ol>
+          <!-- Remove this preview link when the router handles the transition. -->
+          <a class="text-action" href="recap.html">View recap</a>
+        </div>
+        <div class="shuttle">
+          <img src="/icons/shuttle.svg" alt="" width="360" height="280" />
+        </div>
+      </section>
+      <template id="lookup-error">
+        <section class="archive" aria-labelledby="lookup-error-title">
+          <h1 class="page-title" id="lookup-error-title">
+            Couldn’t load GitHub data
+          </h1>
+          <p class="intro">Try again in a moment.</p>
+          <button class="button button--primary" type="button">Retry</button>
+          <a class="text-action" href="index.html">Start over</a>
+        </section>
+      </template>
+    </main>
+    <footer class="shell">
+      <p class="site-footer">GitHub Wrapped / 2026 Edition</p>
+    </footer>
+  </body>
+</html>
